@@ -46,7 +46,7 @@ Every setting is a config-file `key=value` **and** an equivalent `--key value` c
 |---|---|---|
 | `mqtt-server` | `mqtt://localhost` | broker URL |
 | `mqtt-client` | `p1metertomqtt` | client id (prefix) |
-| `mqtt-topic` | `sensors/p1meter` | topic to publish to |
+| `mqtt-topic` | `p1meter` | topic to publish to |
 | `p1meter-url` | `http://p1meter.local/api/v1/data` | the meter's data endpoint (it announces itself as `p1meter-XXXXXX.local`) |
 | `interval` | `30` | seconds between reads (the meter's kWh counter makes energy over any period exact, whatever the interval) |
 | `debug` | `false` | a line for each publish |
@@ -54,8 +54,8 @@ Every setting is a config-file `key=value` **and** an equivalent `--key value` c
 ## Output (MQTT)
 
 ```
-$ mosquitto_sub -v -t 'sensors/p1meter'
-sensors/p1meter {"ts":1795541310,"wifi_ssid":"...","wifi_strength":100,"meter_model":"...","unique_id":"...",
+$ mosquitto_sub -v -t 'p1meter'
+p1meter {"ts":1795541310,"wifi_ssid":"...","wifi_strength":100,"meter_model":"...","unique_id":"...",
   "total_power_import_kwh":27568.395,"total_power_import_t1_kwh":27568.395,"total_power_export_kwh":0.164,
   "total_power_export_t1_kwh":0.164,"active_power_w":413,"active_power_l1_w":303,"active_power_l2_w":91,
   "active_power_l3_w":18,"active_voltage_l1_v":233.3,"active_voltage_l2_v":233.6,"active_voltage_l3_v":234.5,

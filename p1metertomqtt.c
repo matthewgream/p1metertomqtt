@@ -37,7 +37,7 @@
 
 #define MQTT_SERVER_DEFAULT "mqtt://localhost"
 #define MQTT_CLIENT_DEFAULT "p1metertomqtt"
-#define MQTT_TOPIC_DEFAULT  "sensors/p1meter"
+#define MQTT_TOPIC_DEFAULT  "p1meter"
 
 #define RESPONSE_SIZE_MAX   8192
 
