@@ -11,7 +11,8 @@ structure and config convention.
 
 Every `interval` seconds, on the clock (30: at :00 and :30), it GETs `p1meter-url` (the meter's
 `/api/v1/data`) and publishes the JSON object to `mqtt-topic`, with `ts` (unix seconds, when it was read) added
-as the first member. Not retained. A line is logged when the meter stops answering, and when it answers again;
+as the first member. Retained, so a subscriber (the house console) has the latest at once. A line is logged when
+the meter stops answering, and when it answers again;
 with `debug=true`, a line for each publish.
 
 The local API must be enabled on the meter (HomeWizard Energy app: Settings, Meters, the P1 meter, Local API).
